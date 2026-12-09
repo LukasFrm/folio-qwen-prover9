@@ -1,0 +1,348 @@
+{
+  "protocol": {
+    "model": "qwen3:8b",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "dataset_sha256": "c7f047155b6e9576375f6e6322825a7b338c3fe59fc3c0fb83b1b8f55fbe4004",
+    "options": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "num_ctx": 40960,
+      "num_predict": 32768
+    },
+    "system_prompt": "You are solving a two-class logical reasoning problem.\n\nYou will receive a set of premises and a conclusion.\n\nEvery example has a known answer. Classify the conclusion as exactly one of:\n\nTrue:\nThe conclusion logically follows from the premises.\n\nFalse:\nThe negation of the conclusion logically follows from the premises.\n\nUse only the information contained in the premises.\nDo not rely on outside knowledge.\n\nReason through the premises before deciding. Check both the conclusion and its negation, using classical first-order logic and only the stated premises.\nKeep your explanation concise. End your response with exactly one of these two final lines:\nFINAL: True\nFINAL: False\nThe final line must contain the single label you choose. Do not output both alternatives.",
+    "n_per_mode": 50,
+    "variable": "think",
+    "levels": [
+      false,
+      true
+    ],
+    "stream": true,
+    "order": "Dataset ID order; odd IDs off then on, even IDs on then off.",
+    "scoring": "Existing analyze_reasoning.label: final content only, case/Markdown/terminal-period normalization; truncation or missing FINAL is failure.",
+    "context_rationale": "40960 total tokens accommodates 32768 output tokens plus the input; identical for both modes.",
+    "seed_repetitions": 1,
+    "warmup": "Reply OK., 4 output tokens, once per mode before scored requests.",
+    "history": "No history across tasks. No gold labels or FOL formulas in the request."
+  },
+  "validation": {
+    "matched_pairs": 50,
+    "request_differences": [
+      "think"
+    ],
+    "model_and_runtime_unchanged": true,
+    "recorded_requests": 100
+  },
+  "dates": {
+    "started_utc": "2026-12-03T03:35:30.480094+00:00",
+    "finished_utc": "2026-12-03T04:25:01.391202+00:00",
+    "local_first_response": "2026-12-03T05:35:51.573722+02:00",
+    "local_last_response": "2026-12-03T06:25:01.390629+02:00"
+  },
+  "runs": {
+    "C0": {
+      "n": 50,
+      "correct": 45,
+      "accuracy": 0.9,
+      "invalid": 1,
+      "truncated": 0,
+      "mean_seconds": 15.84891149916104,
+      "median_seconds": 13.068505854491377,
+      "mean_output_tokens": 350.36,
+      "native_thinking_nonempty": 0,
+      "per_class": {
+        "True": {
+          "n": 25,
+          "correct": 21
+        },
+        "False": {
+          "n": 25,
+          "correct": 24
+        }
+      },
+      "errors": [
+        "folio50-018",
+        "folio50-023",
+        "folio50-031",
+        "folio50-046",
+        "folio50-048"
+      ],
+      "format_errors": [
+        "folio50-031"
+      ],
+      "strict_correct": 45,
+      "without_ambiguous": {
+        "n": 49,
+        "correct": 44
+      },
+      "median_output_tokens": 253.0,
+      "total_output_tokens": 17518,
+      "total_seconds": 792.445574958052,
+      "mean_generation_seconds": 15.61030351998,
+      "max_output_tokens": 983,
+      "max_input_tokens": 376,
+      "first_in_pair": 25,
+      "groups": {
+        "short": {
+          "n": 16,
+          "correct": 16
+        },
+        "long": {
+          "n": 34,
+          "correct": 29
+        }
+      }
+    },
+    "C1": {
+      "n": 50,
+      "correct": 49,
+      "accuracy": 0.98,
+      "invalid": 0,
+      "truncated": 0,
+      "mean_seconds": 43.44937910413486,
+      "median_seconds": 27.22058133300743,
+      "mean_output_tokens": 982.52,
+      "native_thinking_nonempty": 50,
+      "per_class": {
+        "True": {
+          "n": 25,
+          "correct": 24
+        },
+        "False": {
+          "n": 25,
+          "correct": 25
+        }
+      },
+      "errors": [
+        "folio50-033"
+      ],
+      "format_errors": [],
+      "strict_correct": 49,
+      "without_ambiguous": {
+        "n": 49,
+        "correct": 48
+      },
+      "median_output_tokens": 549.0,
+      "total_output_tokens": 49126,
+      "total_seconds": 2172.468955206743,
+      "mean_generation_seconds": 43.25259155998,
+      "max_output_tokens": 6954,
+      "max_input_tokens": 370,
+      "first_in_pair": 25,
+      "groups": {
+        "short": {
+          "n": 16,
+          "correct": 16
+        },
+        "long": {
+          "n": 34,
+          "correct": 33
+        }
+      }
+    }
+  },
+  "paired": {
+    "both_correct": [
+      "folio50-001",
+      "folio50-002",
+      "folio50-003",
+      "folio50-004",
+      "folio50-005",
+      "folio50-006",
+      "folio50-007",
+      "folio50-008",
+      "folio50-009",
+      "folio50-010",
+      "folio50-011",
+      "folio50-012",
+      "folio50-013",
+      "folio50-014",
+      "folio50-015",
+      "folio50-016",
+      "folio50-017",
+      "folio50-019",
+      "folio50-020",
+      "folio50-021",
+      "folio50-022",
+      "folio50-024",
+      "folio50-025",
+      "folio50-026",
+      "folio50-027",
+      "folio50-028",
+      "folio50-029",
+      "folio50-030",
+      "folio50-032",
+      "folio50-034",
+      "folio50-035",
+      "folio50-036",
+      "folio50-037",
+      "folio50-038",
+      "folio50-039",
+      "folio50-040",
+      "folio50-041",
+      "folio50-042",
+      "folio50-043",
+      "folio50-044",
+      "folio50-045",
+      "folio50-047",
+      "folio50-049",
+      "folio50-050"
+    ],
+    "thinking_only_correct": [
+      "folio50-018",
+      "folio50-023",
+      "folio50-031",
+      "folio50-046",
+      "folio50-048"
+    ],
+    "nonthinking_only_correct": [
+      "folio50-033"
+    ],
+    "both_wrong": [],
+    "different_labels": [
+      "folio50-018",
+      "folio50-023",
+      "folio50-031",
+      "folio50-033",
+      "folio50-046",
+      "folio50-048"
+    ]
+  },
+  "accuracy_difference_pp": 7.9999999999999964,
+  "median_time_ratio": 2.082914576164212,
+  "mean_tokens_ratio": 2.8043155611371158,
+  "heading_format_sensitivity": {
+    "post_hoc": true,
+    "rule": "Additionally remove a Markdown heading prefix (# through ######) before FINAL; all other parsing and truncation rules unchanged.",
+    "runs": {
+      "C0": {
+        "n": 50,
+        "correct": 46,
+        "valid": 50,
+        "changed": [
+          {
+            "id": "folio50-031",
+            "primary": "Invalid",
+            "normalized": "False",
+            "correct": true
+          }
+        ]
+      },
+      "C1": {
+        "n": 50,
+        "correct": 49,
+        "valid": 50,
+        "changed": []
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "folio50-005",
+      "gold": "False",
+      "Q1": "False",
+      "C0": "False",
+      "C1": "False",
+      "C0_status": "valid",
+      "C1_status": "valid",
+      "C0_tokens": 672,
+      "C1_tokens": 1606,
+      "C0_seconds": 29.218502999981865,
+      "C1_seconds": 70.78144033404533
+    },
+    {
+      "id": "folio50-018",
+      "gold": "True",
+      "Q1": "True",
+      "C0": "False",
+      "C1": "True",
+      "C0_status": "valid",
+      "C1_status": "valid",
+      "C0_tokens": 628,
+      "C1_tokens": 2304,
+      "C0_seconds": 35.04396583401831,
+      "C1_seconds": 132.292533208034
+    },
+    {
+      "id": "folio50-023",
+      "gold": "True",
+      "Q1": "True",
+      "C0": "False",
+      "C1": "True",
+      "C0_status": "valid",
+      "C1_status": "valid",
+      "C0_tokens": 653,
+      "C1_tokens": 633,
+      "C0_seconds": 35.46193391602719,
+      "C1_seconds": 35.007023750047665
+    },
+    {
+      "id": "folio50-031",
+      "gold": "False",
+      "Q1": "Invalid",
+      "C0": "Invalid",
+      "C1": "False",
+      "C0_status": "missing_final_label",
+      "C1_status": "valid",
+      "C0_tokens": 714,
+      "C1_tokens": 5467,
+      "C0_seconds": 26.289384500007145,
+      "C1_seconds": 218.79208250000374
+    },
+    {
+      "id": "folio50-032",
+      "gold": "True",
+      "Q1": "Invalid",
+      "C0": "True",
+      "C1": "True",
+      "C0_status": "valid",
+      "C1_status": "valid",
+      "C0_tokens": 596,
+      "C1_tokens": 6954,
+      "C0_seconds": 22.162892124964856,
+      "C1_seconds": 284.25647912500426
+    },
+    {
+      "id": "folio50-033",
+      "gold": "True",
+      "Q1": "False",
+      "C0": "True",
+      "C1": "False",
+      "C0_status": "valid",
+      "C1_status": "valid",
+      "C0_tokens": 167,
+      "C1_tokens": 1503,
+      "C0_seconds": 6.204353750043083,
+      "C1_seconds": 56.14024979097303
+    },
+    {
+      "id": "folio50-046",
+      "gold": "True",
+      "Q1": "True",
+      "C0": "False",
+      "C1": "True",
+      "C0_status": "valid",
+      "C1_status": "valid",
+      "C0_tokens": 517,
+      "C1_tokens": 1020,
+      "C0_seconds": 19.06396866601426,
+      "C1_seconds": 37.844021458993666
+    },
+    {
+      "id": "folio50-048",
+      "gold": "True",
+      "Q1": "True",
+      "C0": "False",
+      "C1": "True",
+      "C0_status": "valid",
+      "C1_status": "valid",
+      "C0_tokens": 983,
+      "C1_tokens": 2186,
+      "C0_seconds": 36.658186624990776,
+      "C1_seconds": 82.68714595900383
+    }
+  ]
+}

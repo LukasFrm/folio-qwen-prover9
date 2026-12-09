@@ -1,0 +1,29 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "dataset_sha256": "c7f047155b6e9576375f6e6322825a7b338c3fe59fc3c0fb83b1b8f55fbe4004",
+  "options": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "repeat_penalty": 1.0,
+    "seed": 42,
+    "num_ctx": 40960,
+    "num_predict": 32768
+  },
+  "system_prompt": "You are solving a two-class logical reasoning problem.\n\nYou will receive a set of premises and a conclusion.\n\nEvery example has a known answer. Classify the conclusion as exactly one of:\n\nTrue:\nThe conclusion logically follows from the premises.\n\nFalse:\nThe negation of the conclusion logically follows from the premises.\n\nUse only the information contained in the premises.\nDo not rely on outside knowledge.\n\nReason through the premises before deciding. Check both the conclusion and its negation, using classical first-order logic and only the stated premises.\nKeep your explanation concise. End your response with exactly one of these two final lines:\nFINAL: True\nFINAL: False\nThe final line must contain the single label you choose. Do not output both alternatives.",
+  "n_per_mode": 50,
+  "variable": "think",
+  "levels": [
+    false,
+    true
+  ],
+  "stream": true,
+  "order": "Dataset ID order; odd IDs off then on, even IDs on then off.",
+  "scoring": "Existing analyze_reasoning.label: final content only, case/Markdown/terminal-period normalization; truncation or missing FINAL is failure.",
+  "context_rationale": "40960 total tokens accommodates 32768 output tokens plus the input; identical for both modes.",
+  "seed_repetitions": 1,
+  "warmup": "Reply OK., 4 output tokens, once per mode before scored requests.",
+  "history": "No history across tasks. No gold labels or FOL formulas in the request."
+}

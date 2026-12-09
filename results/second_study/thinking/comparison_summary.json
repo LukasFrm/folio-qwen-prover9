@@ -1,0 +1,330 @@
+{
+  "scoring": "Last explicit FINAL: True/False line, case-insensitive, Markdown bold/code markers and optional final period ignored. A truncated answer or missing final label is a failure. No manual reassignment.",
+  "runs": {
+    "gemma_baseline": {
+      "n": 50,
+      "correct": 42,
+      "accuracy": 0.84,
+      "invalid": 0,
+      "truncated": 0,
+      "mean_seconds": 0.6014027433202136,
+      "median_seconds": 0.5853353750026145,
+      "mean_output_tokens": 9.64,
+      "native_thinking_nonempty": 0,
+      "per_class": {
+        "True": {
+          "n": 25,
+          "correct": 23
+        },
+        "False": {
+          "n": 25,
+          "correct": 19
+        }
+      },
+      "errors": [
+        "folio50-005",
+        "folio50-013",
+        "folio50-018",
+        "folio50-022",
+        "folio50-029",
+        "folio50-036",
+        "folio50-040",
+        "folio50-044"
+      ],
+      "format_errors": [],
+      "strict_correct": 42,
+      "without_ambiguous": {
+        "n": 49,
+        "correct": 42
+      }
+    },
+    "qwen_baseline": {
+      "n": 50,
+      "correct": 48,
+      "accuracy": 0.96,
+      "invalid": 0,
+      "truncated": 0,
+      "mean_seconds": 0.4662092025799211,
+      "median_seconds": 0.44583314600095036,
+      "mean_output_tokens": 7.12,
+      "native_thinking_nonempty": 0,
+      "per_class": {
+        "True": {
+          "n": 25,
+          "correct": 24
+        },
+        "False": {
+          "n": 25,
+          "correct": 24
+        }
+      },
+      "errors": [
+        "folio50-005",
+        "folio50-018"
+      ],
+      "format_errors": [],
+      "strict_correct": 48,
+      "without_ambiguous": {
+        "n": 49,
+        "correct": 48
+      }
+    },
+    "gemma_prompted": {
+      "n": 50,
+      "correct": 38,
+      "accuracy": 0.76,
+      "invalid": 0,
+      "truncated": 0,
+      "mean_seconds": 6.018569669940479,
+      "median_seconds": 6.033120895997854,
+      "mean_output_tokens": 147.08,
+      "native_thinking_nonempty": 0,
+      "per_class": {
+        "True": {
+          "n": 25,
+          "correct": 21
+        },
+        "False": {
+          "n": 25,
+          "correct": 17
+        }
+      },
+      "errors": [
+        "folio50-005",
+        "folio50-015",
+        "folio50-021",
+        "folio50-022",
+        "folio50-029",
+        "folio50-030",
+        "folio50-031",
+        "folio50-034",
+        "folio50-036",
+        "folio50-040",
+        "folio50-046",
+        "folio50-048"
+      ],
+      "format_errors": [],
+      "strict_correct": 34,
+      "without_ambiguous": {
+        "n": 49,
+        "correct": 38
+      }
+    },
+    "qwen_thinking": {
+      "n": 50,
+      "correct": 47,
+      "accuracy": 0.94,
+      "invalid": 2,
+      "truncated": 2,
+      "mean_seconds": 34.99636232666002,
+      "median_seconds": 21.742707584002346,
+      "mean_output_tokens": 899,
+      "native_thinking_nonempty": 50,
+      "per_class": {
+        "True": {
+          "n": 25,
+          "correct": 23
+        },
+        "False": {
+          "n": 25,
+          "correct": 24
+        }
+      },
+      "errors": [
+        "folio50-031",
+        "folio50-032",
+        "folio50-033"
+      ],
+      "format_errors": [
+        "folio50-031",
+        "folio50-032"
+      ],
+      "strict_correct": 47,
+      "without_ambiguous": {
+        "n": 49,
+        "correct": 46
+      }
+    }
+  },
+  "changes": {
+    "gemma": {
+      "fixed": [
+        "folio50-013",
+        "folio50-018",
+        "folio50-044"
+      ],
+      "regressed": [
+        "folio50-015",
+        "folio50-021",
+        "folio50-030",
+        "folio50-031",
+        "folio50-034",
+        "folio50-046",
+        "folio50-048"
+      ],
+      "still_wrong": [
+        "folio50-005",
+        "folio50-022",
+        "folio50-029",
+        "folio50-036",
+        "folio50-040"
+      ],
+      "still_correct": [
+        "folio50-001",
+        "folio50-002",
+        "folio50-003",
+        "folio50-004",
+        "folio50-006",
+        "folio50-007",
+        "folio50-008",
+        "folio50-009",
+        "folio50-010",
+        "folio50-011",
+        "folio50-012",
+        "folio50-014",
+        "folio50-016",
+        "folio50-017",
+        "folio50-019",
+        "folio50-020",
+        "folio50-023",
+        "folio50-024",
+        "folio50-025",
+        "folio50-026",
+        "folio50-027",
+        "folio50-028",
+        "folio50-032",
+        "folio50-033",
+        "folio50-035",
+        "folio50-037",
+        "folio50-038",
+        "folio50-039",
+        "folio50-041",
+        "folio50-042",
+        "folio50-043",
+        "folio50-045",
+        "folio50-047",
+        "folio50-049",
+        "folio50-050"
+      ]
+    },
+    "qwen": {
+      "fixed": [
+        "folio50-005",
+        "folio50-018"
+      ],
+      "regressed": [
+        "folio50-031",
+        "folio50-032",
+        "folio50-033"
+      ],
+      "still_wrong": [],
+      "still_correct": [
+        "folio50-001",
+        "folio50-002",
+        "folio50-003",
+        "folio50-004",
+        "folio50-006",
+        "folio50-007",
+        "folio50-008",
+        "folio50-009",
+        "folio50-010",
+        "folio50-011",
+        "folio50-012",
+        "folio50-013",
+        "folio50-014",
+        "folio50-015",
+        "folio50-016",
+        "folio50-017",
+        "folio50-019",
+        "folio50-020",
+        "folio50-021",
+        "folio50-022",
+        "folio50-023",
+        "folio50-024",
+        "folio50-025",
+        "folio50-026",
+        "folio50-027",
+        "folio50-028",
+        "folio50-029",
+        "folio50-030",
+        "folio50-034",
+        "folio50-035",
+        "folio50-036",
+        "folio50-037",
+        "folio50-038",
+        "folio50-039",
+        "folio50-040",
+        "folio50-041",
+        "folio50-042",
+        "folio50-043",
+        "folio50-044",
+        "folio50-045",
+        "folio50-046",
+        "folio50-047",
+        "folio50-048",
+        "folio50-049",
+        "folio50-050"
+      ]
+    }
+  },
+  "extended_pairs": {
+    "both_correct": [
+      "folio50-001",
+      "folio50-002",
+      "folio50-003",
+      "folio50-004",
+      "folio50-006",
+      "folio50-007",
+      "folio50-008",
+      "folio50-009",
+      "folio50-010",
+      "folio50-011",
+      "folio50-012",
+      "folio50-013",
+      "folio50-014",
+      "folio50-016",
+      "folio50-017",
+      "folio50-018",
+      "folio50-019",
+      "folio50-020",
+      "folio50-023",
+      "folio50-024",
+      "folio50-025",
+      "folio50-026",
+      "folio50-027",
+      "folio50-028",
+      "folio50-035",
+      "folio50-037",
+      "folio50-038",
+      "folio50-039",
+      "folio50-041",
+      "folio50-042",
+      "folio50-043",
+      "folio50-044",
+      "folio50-045",
+      "folio50-047",
+      "folio50-049",
+      "folio50-050"
+    ],
+    "gemma_only": [
+      "folio50-032",
+      "folio50-033"
+    ],
+    "qwen_only": [
+      "folio50-005",
+      "folio50-015",
+      "folio50-021",
+      "folio50-022",
+      "folio50-029",
+      "folio50-030",
+      "folio50-034",
+      "folio50-036",
+      "folio50-040",
+      "folio50-046",
+      "folio50-048"
+    ],
+    "both_wrong": [
+      "folio50-031"
+    ]
+  }
+}

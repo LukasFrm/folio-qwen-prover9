@@ -1,0 +1,16 @@
+[
+  {
+    "model": "qwen3:8b",
+    "label": "True",
+    "status": "valid",
+    "expected": "True",
+    "pass": true
+  },
+  {
+    "model": "gemma:7b-instruct",
+    "label": "True",
+    "status": "valid",
+    "expected": "True",
+    "pass": true
+  }
+]

@@ -1,0 +1,235 @@
+{
+  "gemma": {
+    "n": 50,
+    "correct": 42,
+    "accuracy": 0.84,
+    "invalid": 0,
+    "mean_seconds": 0.6014027433202136,
+    "median_seconds": 0.5853353750026145,
+    "per_class": {
+      "True": {
+        "n": 25,
+        "correct": 23
+      },
+      "False": {
+        "n": 25,
+        "correct": 19
+      }
+    },
+    "by_premises": {
+      "2–4": {
+        "n": 16,
+        "correct": 14
+      },
+      "5+": {
+        "n": 34,
+        "correct": 28
+      }
+    },
+    "errors": [
+      "folio50-005",
+      "folio50-013",
+      "folio50-018",
+      "folio50-022",
+      "folio50-029",
+      "folio50-036",
+      "folio50-040",
+      "folio50-044"
+    ]
+  },
+  "qwen_fresh": {
+    "n": 50,
+    "correct": 48,
+    "accuracy": 0.96,
+    "invalid": 0,
+    "mean_seconds": 0.4662092025799211,
+    "median_seconds": 0.44583314600095036,
+    "per_class": {
+      "True": {
+        "n": 25,
+        "correct": 24
+      },
+      "False": {
+        "n": 25,
+        "correct": 24
+      }
+    },
+    "by_premises": {
+      "2–4": {
+        "n": 16,
+        "correct": 16
+      },
+      "5+": {
+        "n": 34,
+        "correct": 32
+      }
+    },
+    "errors": [
+      "folio50-005",
+      "folio50-018"
+    ]
+  },
+  "qwen_historical": {
+    "n": 50,
+    "correct": 48,
+    "accuracy": 0.96,
+    "invalid": 0,
+    "mean_seconds": 0.49256,
+    "median_seconds": 0.42965,
+    "per_class": {
+      "True": {
+        "n": 25,
+        "correct": 24
+      },
+      "False": {
+        "n": 25,
+        "correct": 24
+      }
+    },
+    "by_premises": {
+      "2–4": {
+        "n": 16,
+        "correct": 16
+      },
+      "5+": {
+        "n": 34,
+        "correct": 32
+      }
+    },
+    "errors": [
+      "folio50-005",
+      "folio50-018"
+    ]
+  },
+  "paired_ids": {
+    "both_correct": [
+      "folio50-001",
+      "folio50-002",
+      "folio50-003",
+      "folio50-004",
+      "folio50-006",
+      "folio50-007",
+      "folio50-008",
+      "folio50-009",
+      "folio50-010",
+      "folio50-011",
+      "folio50-012",
+      "folio50-014",
+      "folio50-015",
+      "folio50-016",
+      "folio50-017",
+      "folio50-019",
+      "folio50-020",
+      "folio50-021",
+      "folio50-023",
+      "folio50-024",
+      "folio50-025",
+      "folio50-026",
+      "folio50-027",
+      "folio50-028",
+      "folio50-030",
+      "folio50-031",
+      "folio50-032",
+      "folio50-033",
+      "folio50-034",
+      "folio50-035",
+      "folio50-037",
+      "folio50-038",
+      "folio50-039",
+      "folio50-041",
+      "folio50-042",
+      "folio50-043",
+      "folio50-045",
+      "folio50-046",
+      "folio50-047",
+      "folio50-048",
+      "folio50-049",
+      "folio50-050"
+    ],
+    "gemma_only_correct": [],
+    "qwen_only_correct": [
+      "folio50-013",
+      "folio50-022",
+      "folio50-029",
+      "folio50-036",
+      "folio50-040",
+      "folio50-044"
+    ],
+    "both_wrong": [
+      "folio50-005",
+      "folio50-018"
+    ]
+  },
+  "qwen_changed_from_historical": [],
+  "without_ambiguous": {
+    "gemma": {
+      "n": 49,
+      "correct": 42,
+      "accuracy": 0.8571428571428571,
+      "invalid": 0,
+      "mean_seconds": 0.6030882882451454,
+      "median_seconds": 0.5871307920024265,
+      "per_class": {
+        "True": {
+          "n": 25,
+          "correct": 23
+        },
+        "False": {
+          "n": 24,
+          "correct": 19
+        }
+      },
+      "by_premises": {
+        "2–4": {
+          "n": 16,
+          "correct": 14
+        },
+        "5+": {
+          "n": 33,
+          "correct": 28
+        }
+      },
+      "errors": [
+        "folio50-013",
+        "folio50-018",
+        "folio50-022",
+        "folio50-029",
+        "folio50-036",
+        "folio50-040",
+        "folio50-044"
+      ]
+    },
+    "qwen": {
+      "n": 49,
+      "correct": 48,
+      "accuracy": 0.9795918367346939,
+      "invalid": 0,
+      "mean_seconds": 0.4642906386937711,
+      "median_seconds": 0.4452643340046052,
+      "per_class": {
+        "True": {
+          "n": 25,
+          "correct": 24
+        },
+        "False": {
+          "n": 24,
+          "correct": 24
+        }
+      },
+      "by_premises": {
+        "2–4": {
+          "n": 16,
+          "correct": 16
+        },
+        "5+": {
+          "n": 33,
+          "correct": 32
+        }
+      },
+      "errors": [
+        "folio50-018"
+      ]
+    }
+  },
+  "prover_verified": 50
+}

@@ -1,0 +1,57 @@
+{
+  "checked_at_utc": "2026-12-02T22:04:47.384335+00:00",
+  "ollama": {
+    "version": "0.40.19"
+  },
+  "models": [
+    {
+      "name": "gemma:7b-instruct",
+      "model": "gemma:7b-instruct",
+      "modified_at": "2026-12-02T23:18:02.997574812+02:00",
+      "size": 5011853225,
+      "digest": "a72c7f4d0a15522df81486d13ce432c79e191bda2558d024fbad4362c4f7cbf8",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "gemma",
+        "families": [
+          "gemma"
+        ],
+        "parameter_size": "9B",
+        "quantization_level": "Q4_0",
+        "context_length": 8192,
+        "embedding_length": 3072,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion"
+      ]
+    },
+    {
+      "name": "qwen3:8b",
+      "model": "qwen3:8b",
+      "modified_at": "2026-10-07T16:03:45.181757519+03:00",
+      "size": 5225388164,
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 40960,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ]
+    }
+  ],
+  "same_model_digests": true
+}

@@ -101,6 +101,90 @@ seed 42 and temperature 0 it produced 48/50 correct answers (96%): `True` 24/25
 and `False` 24/25. Exact outputs can still vary if the Ollama runtime, model
 digest, quantization, or hardware backend changes.
 
+## Second study: G0/Q0, G1/Q1 and controlled C0/C1
+
+The second study reuses `data/folio50.jsonl` and the existing Prover9/Mace4
+reference labels. Its scripts are in `src/`; its original requests, full model
+responses, timings, model metadata and derived tables are in
+`results/second_study/`. No external experiment archive is required.
+
+
+| Series | Model and response | Context / maximum output tokens | Recorded correct |
+| --- | --- | --- | --- |
+| G0 | Gemma, JSON label | 4096 / 32 | 42/50 |
+| Q0 | Qwen3, JSON label, `think=false` | 4096 / 32 | 48/50 |
+| G1 | Gemma, prompted stepwise explanation and FINAL label | 8192 / 4096 | 38/50 |
+| Q1 | Qwen3, explanation and FINAL label, `think=true` | 8192 / 4096 | 47/50 |
+| C0 | Qwen3, explanation and FINAL label, `think=false` | 40960 / 32768 | 45/50 |
+| C1 | Same as C0, with `think=true` | 40960 / 32768 | 49/50 |
+
+Gemma has no native thinking switch: G1 changes the instruction. G0/Q0 versus
+G1/Q1 changes several settings; only the C0/C1 pair isolates the `think` field.
+
+### Recalculate the recorded results
+
+These commands use only the Python standard library and the versioned files.
+They do not call Ollama, download models or rerun Prover9:
+
+```bash
+python3 src/analyze_comparison.py
+python3 src/analyze_reasoning.py
+python3 src/analyze_controlled.py
+```
+
+They regenerate the summaries and CSV tables in `results/second_study/`,
+`results/second_study/thinking/` and `results/second_study/controlled_32768/`.
+The last summary reports C0/C1 median request times of **13.068505854491377 s**
+and **27.22058133300743 s**, calculated from 50 `duration_seconds` values per
+mode in `controlled_32768/responses.jsonl`. Times cover the whole request,
+including the streamed response, after warm-up; they are not generation-only
+`eval_duration` values.
+
+The G1/Q1 analysis applies the recorded FINAL-label normalization. The C0/C1
+primary score rejects a Markdown heading before FINAL; the separate heading
+normalization check produces 46/50 and 49/50. Neither rule inspects thinking
+text to determine the final label.
+
+### Run new model requests
+
+Use a local Ollama server at `http://127.0.0.1:11434`, **Ollama 0.40.19**,
+`gemma:7b-instruct` and `qwen3:8b`. The exact manifest hashes are pinned in
+`src/experiment_paths.py` and recorded in the environment JSON files. The
+runners check both the runtime version and the hashes before scored requests.
+Weights are not included in Git; pulling a current model tag alone does not
+establish that it is the recorded artifact. Start `ollama serve` in another
+terminal if the server is not already running.
+
+From the repository root, choose an unused output directory:
+
+```bash
+python3 src/run_comparison.py --results-dir artifacts/repeat
+python3 src/run_reasoning.py --results-dir artifacts/repeat
+python3 src/run_controlled.py --results-dir artifacts/repeat
+python3 src/analyze_comparison.py --results-dir artifacts/repeat
+python3 src/analyze_reasoning.py --results-dir artifacts/repeat
+python3 src/analyze_controlled.py --results-dir artifacts/repeat --q1-reference artifacts/repeat/thinking/qwen3_8b_thinking.jsonl
+```
+
+The runners require an output directory outside the versioned `results/`
+tree and resume already recorded requests when the same directory is reused.
+Choose another directory for an independent repetition. Each runner performs
+100 scored requests; running all three produces 300. They use seed 42 and
+preserve the recorded prompts, generation options, scoring and request order.
+Repeated runs can produce different answers and timings, especially on a
+different machine or under a different load.
+
+The analyses retain the versioned first-study reference and formal-verification
+results. `--q1-reference` affects only the Q1 column of the selected C0/C1 case
+comparison; without it, the recorded Q1 responses are used. It never affects
+C0/C1 scores or timing statistics.
+
+Run the offline reproduction checks with:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
 ## Main outputs
 
 - `results/qwen3_8b_folio50.jsonl` — Qwen answers and timings;

@@ -1,0 +1,108 @@
+{
+  "timestamp_utc": "2026-12-03T04:25:01.391202+00:00",
+  "ollama": {
+    "version": "0.40.19"
+  },
+  "tags": {
+    "models": [
+      {
+        "name": "gemma:7b-instruct",
+        "model": "gemma:7b-instruct",
+        "modified_at": "2026-12-02T23:18:02.997574812+02:00",
+        "size": 5011853225,
+        "digest": "a72c7f4d0a15522df81486d13ce432c79e191bda2558d024fbad4362c4f7cbf8",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma",
+          "families": [
+            "gemma"
+          ],
+          "parameter_size": "9B",
+          "quantization_level": "Q4_0",
+          "context_length": 8192,
+          "embedding_length": 3072,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion"
+        ]
+      },
+      {
+        "name": "qwen3:8b",
+        "model": "qwen3:8b",
+        "modified_at": "2026-10-07T16:03:45.181757519+03:00",
+        "size": 5225388164,
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 4096,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      },
+      {
+        "name": "hf.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF:Q4_K_M",
+        "model": "hf.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF:Q4_K_M",
+        "modified_at": "2026-09-09T15:27:32.560830535+03:00",
+        "size": 17738321921,
+        "digest": "2859adf8326a0cc41b213317fd9726c6e3f2427d30ad1323631f0763c60f15d2",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen35",
+          "families": [
+            "qwen35"
+          ],
+          "parameter_size": "27.3B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 262144,
+          "embedding_length": 5120,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "tools",
+          "thinking",
+          "completion",
+          "vision"
+        ]
+      }
+    ]
+  },
+  "ps": {
+    "models": [
+      {
+        "name": "qwen3:8b",
+        "model": "qwen3:8b",
+        "size": 10669554401,
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-03T07:25:01.390478+02:00",
+        "size_vram": 10669554401,
+        "context_length": 40960,
+        "runner": "llamacpp"
+      }
+    ]
+  }
+}
