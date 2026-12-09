@@ -1,7 +1,7 @@
 ============================== Prover9 ===============================
 Prover9 (64) version 2009-11A, November 2009.
-Process 47186 was started by lukasfreimonas on Lukass-MacBook-Pro.local,
-Fri Oct 23 14:35:07 2026
+Process 4989 was started by lukasfreimonas on Lukas-MacBook-Pro.local,
+Wed Nov  4 16:20:51 2026
 The command was "prover9 -t 5".
 ============================== end of head ===========================
 
@@ -1347,7 +1347,7 @@ Demod_attempts=0. Demod_rewrites=0.
 Res_instance_prunes=0. Para_instance_prunes=0. Basic_paramod_prunes=0.
 Nonunit_fsub_feature_tests=0. Nonunit_bsub_feature_tests=0.
 Megabytes=0.22.
-User_CPU=0.01, System_CPU=0.00, Wall_clock=1.
+User_CPU=0.01, System_CPU=0.00, Wall_clock=0.
 
 ============================== end of statistics =====================
 
@@ -1357,7 +1357,7 @@ SEARCH FAILED
 
 Exiting with 1 proof.
 
-Process 47186 exit (sos_empty) Fri Oct 23 14:35:08 2026
+Process 4989 exit (sos_empty) Wed Nov  4 16:20:51 2026
 
 WARNING: denials share constants (see output).
 
@@ -1365,5 +1365,5 @@ WARNING: denials share constants (see output).
 
 SEARCH FAILED
 
------- process 47186 exit (sos_empty) ------
+------ process 4989 exit (sos_empty) ------
 

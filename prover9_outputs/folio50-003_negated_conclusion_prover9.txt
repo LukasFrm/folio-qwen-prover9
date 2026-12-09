@@ -1,7 +1,7 @@
 ============================== Prover9 ===============================
 Prover9 (64) version 2009-11A, November 2009.
-Process 47157 was started by lukasfreimonas on Lukass-MacBook-Pro.local,
-Fri Oct 23 14:35:07 2026
+Process 4943 was started by lukasfreimonas on Lukas-MacBook-Pro.local,
+Wed Nov  4 16:20:51 2026
 The command was "prover9 -t 5".
 ============================== end of head ===========================
 
@@ -112,9 +112,9 @@ SEARCH FAILED
 
 Exiting with failure.
 
-Process 47157 exit (sos_empty) Fri Oct 23 14:35:07 2026
+Process 4943 exit (sos_empty) Wed Nov  4 16:20:51 2026
 
 SEARCH FAILED
 
------- process 47157 exit (sos_empty) ------
+------ process 4943 exit (sos_empty) ------
 

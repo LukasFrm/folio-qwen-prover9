@@ -2,7 +2,7 @@
   "examples": 50,
   "qwen_correct": 48,
   "qwen_accuracy": 0.96,
-  "average_duration_seconds": 0.405718,
+  "average_duration_seconds": 0.49256,
   "per_class": {
     "True": {
       "total": 25,

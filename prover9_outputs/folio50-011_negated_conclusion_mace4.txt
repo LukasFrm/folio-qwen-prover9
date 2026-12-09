@@ -1,7 +1,7 @@
 ============================== Mace4 =================================
 Mace4 (64) version 2009-11A, November 2009.
-Process 47189 was started by lukasfreimonas on Lukass-MacBook-Pro.local,
-Fri Oct 23 14:35:08 2026
+Process 4991 was started by lukasfreimonas on Lukas-MacBook-Pro.local,
+Wed Nov  4 16:20:51 2026
 The command was "mace4 -t 5 -n 2 -N 19".
 ============================== end of head ===========================
 
@@ -536,7 +536,7 @@ Rules_from_neg_clauses=11, cross_offs=116.
 
 For domain size 10.
 
-Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Current CPU time: 0.00 seconds (total CPU time: 0.01 seconds).
 Ground clauses: seen=205, kept=205.
 Selections=9, assignments=45, propagations=18, current_models=0.
 Rewrite_terms=753, rewrite_bools=164, indexes=8.
@@ -550,7 +550,7 @@ Rules_from_neg_clauses=10, cross_offs=126.
 
 For domain size 11.
 
-Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Current CPU time: 0.00 seconds (total CPU time: 0.01 seconds).
 Ground clauses: seen=205, kept=205.
 Selections=10, assignments=55, propagations=18, current_models=0.
 Rewrite_terms=899, rewrite_bools=219, indexes=9.
@@ -564,7 +564,7 @@ Rules_from_neg_clauses=9, cross_offs=135.
 
 For domain size 12.
 
-Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Current CPU time: 0.00 seconds (total CPU time: 0.01 seconds).
 Ground clauses: seen=205, kept=205.
 Selections=11, assignments=66, propagations=18, current_models=0.
 Rewrite_terms=1054, rewrite_bools=285, indexes=10.
@@ -578,7 +578,7 @@ Rules_from_neg_clauses=8, cross_offs=143.
 
 For domain size 13.
 
-Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Current CPU time: 0.00 seconds (total CPU time: 0.01 seconds).
 Ground clauses: seen=205, kept=205.
 Selections=12, assignments=78, propagations=18, current_models=0.
 Rewrite_terms=1217, rewrite_bools=363, indexes=11.
@@ -592,7 +592,7 @@ Rules_from_neg_clauses=7, cross_offs=150.
 
 For domain size 14.
 
-Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Current CPU time: 0.00 seconds (total CPU time: 0.01 seconds).
 Ground clauses: seen=205, kept=205.
 Selections=13, assignments=91, propagations=18, current_models=0.
 Rewrite_terms=1387, rewrite_bools=454, indexes=12.
@@ -606,7 +606,7 @@ Rules_from_neg_clauses=6, cross_offs=156.
 
 For domain size 15.
 
-Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Current CPU time: 0.00 seconds (total CPU time: 0.01 seconds).
 Ground clauses: seen=205, kept=205.
 Selections=14, assignments=105, propagations=18, current_models=0.
 Rewrite_terms=1563, rewrite_bools=559, indexes=13.
@@ -809,8 +809,8 @@ User_CPU=0.01, System_CPU=0.00, Wall_clock=0.
 
 Exiting with 1 model.
 
-Process 47189 exit (max_models) Fri Oct 23 14:35:08 2026
-The process finished Fri Oct 23 14:35:08 2026
+Process 4991 exit (max_models) Wed Nov  4 16:20:51 2026
+The process finished Wed Nov  4 16:20:51 2026
 
 === Mace4 starting on domain size 2. ===
 
@@ -848,4 +848,4 @@ The process finished Fri Oct 23 14:35:08 2026
 
 === Mace4 starting on domain size 19. ===
 
------- process 47189 exit (max_models) ------
+------ process 4991 exit (max_models) ------

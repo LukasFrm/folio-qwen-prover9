@@ -1,7 +1,7 @@
 ============================== Prover9 ===============================
 Prover9 (64) version 2009-11A, November 2009.
-Process 47175 was started by lukasfreimonas on Lukass-MacBook-Pro.local,
-Fri Oct 23 14:35:07 2026
+Process 4982 was started by lukasfreimonas on Lukas-MacBook-Pro.local,
+Wed Nov  4 16:20:51 2026
 The command was "prover9 -t 5".
 ============================== end of head ===========================
 
@@ -142,10 +142,10 @@ THEOREM PROVED
 
 Exiting with 1 proof.
 
-Process 47175 exit (max_proofs) Fri Oct 23 14:35:07 2026
+Process 4982 exit (max_proofs) Wed Nov  4 16:20:51 2026
 -------- Proof 1 -------- 
 
 THEOREM PROVED
 
------- process 47175 exit (max_proofs) ------
+------ process 4982 exit (max_proofs) ------
 
