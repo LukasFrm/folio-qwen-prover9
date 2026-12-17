@@ -1,13 +1,14 @@
 import argparse, json, time, hashlib, urllib.request, platform, datetime
 from pathlib import Path
 from collections import Counter
+from reasoning_log import show_response
 from experiment_paths import (
     ROOT,
     DATA,
     RECORDED,
     load_dataset,
     results_argument,
-    run_directory,
+    prepare_run,
     check_runtime,
     save_environment,
 )
@@ -74,12 +75,12 @@ def make_body(model, e):
     return b
 
 
-def run(model):
+def run(model, *, show_reasoning=False, case=None):
     out = RESULTS / (
         "gemma7b_folio50.jsonl" if model.startswith("gemma") else "qwen3_8b_fresh.jsonl"
     )
     done = load(out) if out.exists() else []
-    examples = load_dataset()
+    examples = load_dataset(case)
     ids = {r["id"] for r in done}
     assert len(ids) == len(done) and [r["id"] for r in done] == [
         e["id"] for e in examples[: len(done)]
@@ -87,8 +88,8 @@ def run(model):
     for r, e in zip(done, examples):
         assert r["dataset_sha256"] == hashlib.sha256(DATA.read_bytes()).hexdigest()
         assert r["request"] == make_body(model, e)
-    if len(done) == 50:
-        print("COMPLETE (already recorded)", model, 50, flush=True)
+    if len(done) == len(examples):
+        print("COMPLETE (already recorded)", model, len(done), flush=True)
         return
     meta = api("show", {"model": model})
     (RESULTS / f"{model.replace(':','_')}_metadata.json").write_text(
@@ -138,6 +139,8 @@ def run(model):
         with out.open("a") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
         done.append(row)
+        if show_reasoning:
+            show_response(row)
         print(model, e["id"], pred, e["label"], round(elapsed, 3), flush=True)
     print("COMPLETE", model, sum(r["correct"] for r in done), len(done), flush=True)
 
@@ -149,9 +152,8 @@ def main():
     )
     results_argument(p, runner=True)
     args = p.parse_args()
-    RESULTS = run_directory(args.results_dir)
     models = ["gemma:7b-instruct", "qwen3:8b"]
-    version, tags = check_runtime(api, models)
+    RESULTS, version, tags = prepare_run(args, api, models)
     env = {
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "platform": platform.platform(),
@@ -162,8 +164,8 @@ def main():
     }
     save_environment(RESULTS / "environment.json", env)
     for m in models:
-        run(m)
-    version, tags = check_runtime(api, models)
+        run(m, show_reasoning=args.show_reasoning, case=args.case)
+    version, tags = check_runtime(api, models, args.ollama_version)
     (RESULTS / "end_environment.json").write_text(
         json.dumps(
             {

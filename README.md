@@ -147,8 +147,9 @@ text to determine the final label.
 
 ### Run new model requests
 
-Use a local Ollama server at `http://127.0.0.1:11434`, **Ollama 0.40.19**,
-`gemma:7b-instruct` and `qwen3:8b`. The exact manifest hashes are pinned in
+The recorded study used **Ollama 0.40.19** (the default), `gemma:7b-instruct`
+and `qwen3:8b`. Runners use the local server at `http://127.0.0.1:11434`.
+The exact manifest hashes are pinned in
 `src/experiment_paths.py` and recorded in the environment JSON files. The
 runners check both the runtime version and the hashes before scored requests.
 Weights are not included in Git; pulling a current model tag alone does not
@@ -166,6 +167,19 @@ python3 src/analyze_reasoning.py --results-dir artifacts/repeat
 python3 src/analyze_controlled.py --results-dir artifacts/repeat --q1-reference artifacts/repeat/thinking/qwen3_8b_thinking.jsonl
 ```
 
+For a separate run on another server version, append its exact version to
+all three `run_*.py` commands. For example, on **0.40.22** use a fresh directory
+and check the server and model hashes without generating answers:
+
+```bash
+python3 src/run_reasoning.py --results-dir artifacts/1 --ollama-version 0.40.22 --check-only
+```
+
+Omit `--check-only` to run the experiment. Keep the same version and directory
+for all three series. The scripts record the actual server version in each
+`environment.json` and reject mixing versions. Pass the new directory to the
+analysis commands above, including the path in `--q1-reference`.
+
 The runners require an output directory outside the versioned `results/`
 tree and resume already recorded requests when the same directory is reused.
 Choose another directory for an independent repetition. Each runner performs
@@ -178,6 +192,59 @@ The analyses retain the versioned first-study reference and formal-verification
 results. `--q1-reference` affects only the Q1 column of the selected C0/C1 case
 comparison; without it, the recorded Q1 responses are used. It never affects
 C0/C1 scores or timing statistics.
+
+### View model output in the terminal
+
+These examples enable `--show-reasoning` on Ollama 0.40.22.
+
+```bash
+python3 src/run_reasoning.py --results-dir artifacts/demo --ollama-version 0.40.22 --show-reasoning
+python3 src/run_controlled.py --results-dir artifacts/demo --ollama-version 0.40.22 --show-reasoning
+```
+
+Q1 and C1 show Ollama’s `[thinking]` separately from the answer in `[content]`.
+G1 and C0 show the prompted explanation and final label. G0 and Q0 request
+only a JSON label. The controlled runner displays fragments as they arrive.
+The other runners print each completed response. Logging preserves the
+requests, saved responses and scoring rules. For timing comparisons, leave
+logging off because writing streamed text to the terminal can affect latency.
+
+To watch an existing run, use a second terminal without starting another
+runner. This reads the latest completed response and each subsequent one.
+Press Ctrl+C to stop watching, or omit `--follow` to read the whole file.
+
+```bash
+python3 src/reasoning_log.py artifacts/1/controlled_32768/responses.jsonl --follow
+```
+
+### Select a single FOLIO case
+
+Replay the saved task, responses and scores without running Ollama. Case
+`033` has gold label `True`. The recorded Qwen3 answer was correct in C0
+and incorrect in C1 and Q1.
+
+```bash
+python3 src/reasoning_log.py --case 033
+python3 src/reasoning_log.py --case 033 --series Q1
+```
+
+With no file argument, the default is the recorded C0/C1 pair. Use
+`--series` to select G0, G1, Q0, Q1, C0 or C1. A supplied JSONL path takes
+precedence. With `--follow --case 033`, the reader checks existing rows
+first and waits for any missing response.
+
+To generate fresh responses, use `--case` on any second-study runner.
+These examples run the controlled pair and then Q1 alone.
+
+```bash
+python3 src/run_controlled.py --case 033 --results-dir artifacts/demo --ollama-version 0.40.22 --show-reasoning
+python3 src/run_reasoning.py --case 033 --mode qwen3_8b_thinking --results-dir artifacts/demo --ollama-version 0.40.22 --show-reasoning
+```
+
+The IDs `33`, `033` and `folio50-033` are equivalent. These examples save
+under `artifacts/demo/cases/folio50-033/`, separate from full-study data.
+Reusing the directory resumes the selected case. Choose a new directory
+for another run. The analysis scripts still require the complete dataset.
 
 Run the offline reproduction checks with:
 

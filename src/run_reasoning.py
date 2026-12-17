@@ -5,13 +5,14 @@ Gemma 7B has no native thinking switch. No results are called native Gemma think
 import argparse, datetime, hashlib, json, platform, re, time, urllib.error, urllib.request
 from pathlib import Path
 from run_comparison import SYSTEM, prompt
+from reasoning_log import show_response
 from experiment_paths import (
     ROOT,
     DATA,
     RECORDED,
     load_dataset,
     results_argument,
-    run_directory,
+    prepare_run,
     check_runtime,
     save_environment,
 )
@@ -84,7 +85,7 @@ def parse_response(response):
     return m.group(1), "valid"
 
 
-def run(mode, model, think, pilot=False):
+def run(mode, model, think, pilot=False, *, show_reasoning=False, case=None):
     path = OUT / (mode + ("_pilot" if pilot else "") + ".jsonl")
     records = read(path) if path.exists() else []
     seen = {r["id"] for r in records}
@@ -101,7 +102,7 @@ def run(mode, model, think, pilot=False):
             }
         ]
     else:
-        examples = load_dataset()
+        examples = load_dataset(case)
     if not pilot:
         assert len(seen) == len(records) and [r["id"] for r in records] == [
             e["id"] for e in examples[: len(records)]
@@ -142,6 +143,8 @@ def run(mode, model, think, pilot=False):
         with path.open("a") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
         records.append(row)
+        if show_reasoning:
+            show_response(row)
         print(
             mode,
             e["id"],
@@ -170,9 +173,12 @@ def main():
     p.add_argument("--mode", choices=[x[0] for x in CONFIGS])
     results_argument(p, runner=True)
     args = p.parse_args()
-    OUT = run_directory(args.results_dir) / "thinking"
+    if args.pilot and args.case:
+        p.error("--pilot uses a synthetic example and cannot be combined with --case.")
     selected = [c for c in CONFIGS if not args.mode or c[0] == args.mode]
-    check_runtime(api, [c[1] for c in selected])
+    models = [c[1] for c in selected]
+    root, version, tags = prepare_run(args, api, models)
+    OUT = root / "thinking"
     OUT.mkdir(parents=True, exist_ok=True)
     envpath = OUT / "environment.json"
     save_environment(
@@ -180,8 +186,8 @@ def main():
         {
             "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "platform": platform.platform(),
-            "ollama": api("version"),
-            "tags": api("tags"),
+            "ollama": version,
+            "tags": tags,
             "options": OPTIONS,
             "dataset_sha256": DATA_HASH,
             "system_prompt": REASONING_SYSTEM,
@@ -205,8 +211,11 @@ def main():
         if think is not None:
             warm["think"] = False
         api("chat", warm)
-        run(mode, model, think, args.pilot)
-    version, tags = check_runtime(api, [c[1] for c in selected])
+        run(
+            mode, model, think, args.pilot,
+            show_reasoning=args.show_reasoning, case=args.case,
+        )
+    version, tags = check_runtime(api, models, args.ollama_version)
     (OUT / "end_environment.json").write_text(
         json.dumps(
             {

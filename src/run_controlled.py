@@ -16,13 +16,14 @@ from pathlib import Path
 from analyze_reasoning import label
 from run_comparison import prompt
 from run_reasoning import REASONING_SYSTEM
+from reasoning_log import ResponseLog
 
 from experiment_paths import (
     ROOT,
     RECORDED,
     load_dataset,
     results_argument,
-    run_directory,
+    prepare_run,
     check_runtime,
 )
 
@@ -77,7 +78,10 @@ def request(e, think):
     }
 
 
-def chat(body, status):
+def chat(body, status, *, show_reasoning=False):
+    log = None
+    if show_reasoning:
+        log = ResponseLog("C1" if body["think"] else "C0", body["model"], status["id"])
     started = time.perf_counter()
     req = urllib.request.Request(
         "http://127.0.0.1:11434/api/chat",
@@ -96,6 +100,8 @@ def chat(body, status):
             m = part.get("message", {})
             content.append(m.get("content", ""))
             thinking.append(m.get("thinking", ""))
+            if log:
+                log.write(m)
             elapsed = time.perf_counter() - started
             if time.perf_counter() - last >= 20:
                 live = {
@@ -106,7 +112,8 @@ def chat(body, status):
                     "thinking_chars": sum(map(len, thinking)),
                 }
                 save(OUT / "progress.json", live)
-                print("PROGRESS", json.dumps(live), flush=True)
+                if not log:  # Keep progress markers out of the streamed text.
+                    print("PROGRESS", json.dumps(live), flush=True)
                 last = time.perf_counter()
             if part.get("done"):
                 final = part
@@ -117,7 +124,16 @@ def chat(body, status):
         "content": "".join(content),
         "thinking": "".join(thinking),
     }
-    return final, time.perf_counter() - started
+    seconds = time.perf_counter() - started
+    if log:
+        log.finish()
+    return final, seconds
+
+
+def modes_for(example):
+    """Keep the original counterbalanced order even for a single even-numbered ID."""
+    number = int(example["id"].rsplit("-", 1)[1])
+    return (False, True) if number % 2 else (True, False)
 
 
 def main():
@@ -127,12 +143,12 @@ def main():
     )
     results_argument(parser, runner=True)
     args = parser.parse_args()
-    OUT = run_directory(args.results_dir) / "controlled_32768"
+    root, version, tags = prepare_run(args, api, [MODEL])
+    OUT = root / "controlled_32768"
     OUT.mkdir(parents=True, exist_ok=True)
-    examples = load_dataset()
-    assert len(examples) == 50 and len({e["id"] for e in examples}) == 50
+    examples = load_dataset(args.case)
+    total = 2 * len(examples)
     model_info = api("show", {"model": MODEL})
-    version, tags = check_runtime(api, [MODEL])
     model = next(m for m in tags["models"] if m["name"] == MODEL)
     assert model["digest"] == EXPECTED_DIGEST
     assert "thinking" in model_info["capabilities"]
@@ -142,7 +158,7 @@ def main():
         "dataset_sha256": DATA_HASH,
         "options": OPTIONS,
         "system_prompt": REASONING_SYSTEM,
-        "n_per_mode": 50,
+        "n_per_mode": len(examples),
         "variable": "think",
         "levels": [False, True],
         "stream": True,
@@ -153,6 +169,8 @@ def main():
         "warmup": "Reply OK., 4 output tokens, once per mode before scored requests.",
         "history": "No history across tasks. No gold labels or FOL formulas in the request.",
     }
+    if args.case:
+        protocol["case"] = args.case
     pf = OUT / "protocol.json"
     if pf.exists():
         assert json.loads(pf.read_text()) == protocol, "Protocol changed on resume"
@@ -186,12 +204,10 @@ def main():
         assert r["request"] == request(e, r["think"])
         assert r["dataset_sha256"] == DATA_HASH and r["model_digest"] == EXPECTED_DIGEST
     expected_order = [
-        (e["id"], flag)
-        for i, e in enumerate(examples)
-        for flag in ([False, True] if i % 2 == 0 else [True, False])
+        (e["id"], flag) for e in examples for flag in modes_for(e)
     ]
     assert [(r["id"], r["think"]) for r in rows] == expected_order[: len(rows)]
-    if len(rows) == 100:
+    if len(rows) == total:
         print("COMPLETE (already recorded)", len(rows), flush=True)
         return
     for think in [False, True]:
@@ -215,9 +231,8 @@ def main():
     save(OUT / "loaded_models.json", loaded)
     active = next(m for m in loaded["models"] if m["name"] == MODEL)
     assert active["context_length"] == OPTIONS["num_ctx"], active
-    for index, e in enumerate(examples):
-        modes = [False, True] if index % 2 == 0 else [True, False]
-        for think in modes:
+    for e in examples:
+        for think in modes_for(e):
             if (e["id"], think) in seen:
                 continue
             body = request(e, think)
@@ -225,13 +240,15 @@ def main():
                 "id": e["id"],
                 "think": think,
                 "completed": len(rows),
-                "total": 100,
+                "total": total,
                 "started_at_utc": now(),
             }
             save(OUT / "progress.json", status)
             print("START", json.dumps(status), flush=True)
             try:
-                response, seconds = chat(body, status)
+                response, seconds = chat(
+                    body, status, show_reasoning=args.show_reasoning
+                )
             except Exception as error:
                 with (OUT / "infrastructure_errors.jsonl").open("a") as f:
                     f.write(
@@ -278,10 +295,11 @@ def main():
                 len(rows),
                 flush=True,
             )
+    end_version, end_tags = check_runtime(api, [MODEL], args.ollama_version)
     end = {
         "timestamp_utc": now(),
-        "ollama": api("version"),
-        "tags": api("tags"),
+        "ollama": end_version,
+        "tags": end_tags,
         "ps": api("ps"),
     }
     save(OUT / "end_environment.json", end)
@@ -290,10 +308,10 @@ def main():
         next(m for m in end["tags"]["models"] if m["name"] == MODEL)["digest"]
         == EXPECTED_DIGEST
     )
-    assert len(rows) == 100
+    assert len(rows) == total
     save(
         OUT / "progress.json",
-        {"completed": 100, "total": 100, "finished_at_utc": now()},
+        {"completed": len(rows), "total": total, "finished_at_utc": now()},
     )
     print("COMPLETE", len(rows), flush=True)
 
